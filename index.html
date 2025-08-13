@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Signup</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">login/signup page</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Services</a>
+        <a href="#">Contact</a>
+        <a href="#">About</a>
+    </nav>
+</header>
+
+<!-- MAIN CONTENT -->
+<main>
+    <div class="container" id="form-container">
+        <h2 id="form-title">Login</h2>
+        
+        <!-- Username -->
+        <div class="input-group">
+            <i class="fas fa-user"></i>
+            <input type="text" placeholder="Username" required>
+        </div>
+        
+        <!-- Email (Signup only) -->
+        <div class="input-group signup-only">
+            <i class="fas fa-envelope"></i>
+            <input type="email" placeholder="Email" required>
+        </div>
+        
+        <!-- Password -->
+        <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" placeholder="Password" required>
+        </div>
+        
+        <!-- Confirm Password (Signup only) -->
+        <div class="input-group signup-only">
+            <i class="fas fa-lock"></i>
+            <input type="password" placeholder="Confirm Password" required>
+        </div>
+        
+        <button class="btn" id="form-button">Login</button>
+        
+        <p class="switch-text">
+            Don't have an account? <a href="#" id="switch-link">Sign Up</a>
+        </p>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; k.sushma <br> 231FA04E32</p>
+</footer>
+
+<script>
+    // Switch between login and signup forms
+    const switchLink = document.getElementById("switch-link");
+    const formTitle = document.getElementById("form-title");
+    const formButton = document.getElementById("form-button");
+    const signupOnlyFields = document.querySelectorAll(".signup-only");
+
+    let isLogin = true;
+
+    switchLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        isLogin = !isLogin;
+        if (isLogin) {
+            formTitle.textContent = "Login";
+            formButton.textContent = "Login";
+            switchLink.textContent = "Sign Up";
+            signupOnlyFields.forEach(field => field.style.display = "none");
+        } else {
+            formTitle.textContent = "Sign Up";
+            formButton.textContent = "Register";
+            switchLink.textContent = "Login";
+            signupOnlyFields.forEach(field => field.style.display = "block");
+        }
+    });
+
+    // Initially hide signup-only fields
+    signupOnlyFields.forEach(field => field.style.display = "none");
+</script>
+
+</body>
+</html>
